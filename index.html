@@ -489,7 +489,7 @@
   function renderMemory() {
     var list = $('memList');
     list.innerHTML = '';
-    $('memCount').textContent = memory.length ? memory.length + ' معلومة محفوظة' : '';
+    $('memCount').textContent = memory.length ? memory.length + ' معلومات محفوظة' : '';
     $('clearMemory').style.display = memory.length ? 'block' : 'none';
     if (!memory.length) {
       list.innerHTML = '<div class="list-empty">لسه مفيش ذاكرة محفوظة.<br>أول ما تحكي عن نفسك في الشات، هتتسجل هنا.</div>';
@@ -896,10 +896,10 @@
         generationConfig: { maxOutputTokens: 16 }
       }).then(function () {
         localStorage.setItem(LS.key, v);
-        $('keyStatus').className = 'status ok';
-        $('keyStatusText').textContent = 'المفتاح شغال ✓، الموديل: ' + model;
         $('keyInput').value = '';
         renderKeyState();
+        $('keyStatus').className = 'status ok';
+        $('keyStatusText').textContent = 'المفتاح شغال ✓، الموديل: ' + model;
       });
     }).catch(function (err) {
       $('keyStatus').className = 'status bad';
