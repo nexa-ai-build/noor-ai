@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#08080b">
 <title>نور AI</title>
-<meta name="description" content="نور AI — مساعد ذكي للمحادثة">
+<meta name="description" content="نور AI، مساعد ذكي للمحادثة">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308080b'/%3E%3Ctext x='32' y='44' font-size='36' font-family='serif' text-anchor='middle' fill='%23d9b45b'%3E%D9%86%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -409,7 +409,7 @@
       empty.innerHTML =
         '<div class="halo">ن</div>' +
         '<p>أهلاً، أنا نور.<br>اسألني أي حاجة، بالعربي أو بالإنجليزي.</p>' +
-        (getKey() ? '' : '<span class="tiny">لسه محتاج مفتاح Gemini — من الإعدادات.</span>');
+        (getKey() ? '' : '<span class="tiny">لسه محتاج مفتاح Gemini من الإعدادات.</span>');
       box.appendChild(empty);
       return;
     }
@@ -869,6 +869,7 @@
     $('keyStatus').className = 'status ok';
     $('keyStatusText').textContent = 'المفتاح اتحفظ على الجهاز';
     renderMessages();
+    setTimeout(function () { closeSheet('settingsSheet'); $('input').focus(); }, 900);
   };
 
   $('clearKey').onclick = function () {
@@ -896,7 +897,7 @@
       }).then(function () {
         localStorage.setItem(LS.key, v);
         $('keyStatus').className = 'status ok';
-        $('keyStatusText').textContent = 'المفتاح شغال ✓ — الموديل: ' + model;
+        $('keyStatusText').textContent = 'المفتاح شغال ✓، الموديل: ' + model;
         $('keyInput').value = '';
         renderKeyState();
       });
